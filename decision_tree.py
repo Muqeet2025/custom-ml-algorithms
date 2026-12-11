@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.metrics import information_gain
+from metrics import information_gain
 
 
 class Node:

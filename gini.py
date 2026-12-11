@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 # Allow importing from the scr directory
 sys.path.append(str(Path(__file__).resolve().parents[1]))
-from src.metrics import gini_impurity
+from metrics import gini_impurity
 # Example 1: Completely pure node
 y1 = np.array([0,0,0,0])
 # Example 2: 50% class 0 and 50% class 1

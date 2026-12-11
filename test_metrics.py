@@ -1,6 +1,6 @@
 import numpy as np
-from src.metrics import gini_impurity
-from src.metrics import gini_impurity, information_gain
+from metrics import gini_impurity
+from metrics import gini_impurity, information_gain
 def test_pure_node():
     y = np.array([0,0,0,0])
     assert gini_impurity(y) == 0.0

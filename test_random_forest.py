@@ -1,5 +1,5 @@
 import numpy as np
-from src.random_forest import (
+from random_forest import (
     bootstrap_sample,
     random_feature_subset,
     RandomForestClassifier
@@ -42,4 +42,25 @@ def test_random_forest_fit_predict():
     forest.fit(x, y)
     predictions = forest.predict(x)
     assert predictions.shape == y.shape
+
+
+def test_random_forest_custom_max_features():
+    x = np.array([
+        [1, 10, 100],
+        [2, 20, 200],
+        [3, 30, 300],
+        [4, 40, 400],
+        [5, 50, 500],
+        [6, 60, 600]
+    ])
+    y = np.array([0, 0, 0, 1, 1, 1])
+    forest = RandomForestClassifier(
+        n_trees=3,
+        max_depth=3,
+        max_features=2
+    )
+
+    forest.fit(x, y)
+
+    assert forest.predict(x).shape == y.shape
 
