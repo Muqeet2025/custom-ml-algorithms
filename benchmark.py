@@ -12,8 +12,8 @@ from sklearn.tree import DecisionTreeClassifier as SklearnDecisionTree
 from sklearn.ensemble import RandomForestClassifier as SklearnRandomForest
 from sklearn.metrics import accuracy_score, precision_score
 
-from src.decision_tree import DecisionTreeClassifier
-from src.random_forest import RandomForestClassifier
+from decision_tree import DecisionTreeClassifier
+from random_forest import RandomForestClassifier
 
 
 # Load dataset

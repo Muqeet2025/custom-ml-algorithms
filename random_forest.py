@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.decision_tree import DecisionTreeClassifier
+from decision_tree import DecisionTreeClassifier
 
 
 def bootstrap_sample(X, y):
@@ -27,7 +27,12 @@ def random_feature_subset(n_features, max_features):
     Randomly select a subset of feature indices.
     """
 
-    max_features = min(max_features, n_features)
+    if n_features <= 0:
+        raise ValueError("n_features must be positive")
+    if max_features is None:
+        max_features = max(1, int(np.sqrt(n_features)))
+    else:
+        max_features = max(1, min(max_features, n_features))
 
     features = np.random.choice(
         n_features,
@@ -40,9 +45,10 @@ def random_feature_subset(n_features, max_features):
 
 class RandomForestClassifier:
 
-    def __init__(self, n_trees=10, max_depth=5):
+    def __init__(self, n_trees=10, max_depth=5, max_features=None):
         self.n_trees = n_trees
         self.max_depth = max_depth
+        self.max_features = max_features
         self.trees = []
 
     def fit(self, X, y):
@@ -58,7 +64,10 @@ class RandomForestClassifier:
 
             tree = DecisionTreeClassifier(
                 max_depth=self.max_depth,
-                max_features=max(1, int(np.sqrt(X.shape[1])))
+                max_features=random_feature_subset(
+                    X.shape[1],
+                    self.max_features
+                ).shape[0]
             )
 
             tree.fit(X_sample, y_sample)

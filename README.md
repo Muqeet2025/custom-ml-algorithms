@@ -23,20 +23,14 @@ The project focuses on understanding the core mathematics and algorithms behind 
 ```text
 custom-ml-algorithms/
 │
-├── example/
-│   ├── benchmark.py
-│   └── gini.py
-│
-├── src/
-│   ├── __init__.py
-│   ├── decision_tree.py
-│   ├── metrics.py
-│   └── random_forest.py
-│
-├── test/
-│   ├── test_decision_tree.py
-│   ├── test_metrics.py
-│   └── test_random_forest.py
+├── benchmark.py
+├── gini.py
+├── decision_tree.py
+├── metrics.py
+├── random_forest.py
+├── test_decision_tree.py
+├── test_metrics.py
+├── test_random_forest.py
 │
 ├── .gitignore
 ├── pytest.ini
